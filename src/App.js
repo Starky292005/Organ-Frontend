@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+import DonorRegistration from "./pages/DonorRegistration";
+import RecipientRegistration from "./pages/RecipientRegistration";
+import MatchDashboard from "./pages/MatchDashboard";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <Router>
+            <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+                <h1>Organ Donation Platform</h1>
+                <nav style={{ marginBottom: "20px" }}>
+                    <Link to="/donor"><button>Donor Registration</button></Link>
+                    <Link to="/recipient"><button>Recipient Registration</button></Link>
+                    <Link to="/dashboard"><button>Match Dashboard</button></Link>
+                </nav>
+
+                <Routes>
+                    <Route path="/donor" element={<DonorRegistration />} />
+                    <Route path="/recipient" element={<RecipientRegistration />} />
+                    <Route path="/dashboard" element={<MatchDashboard />} />
+                </Routes>
+            </div>
+        </Router>
+    );
 }
 
 export default App;
